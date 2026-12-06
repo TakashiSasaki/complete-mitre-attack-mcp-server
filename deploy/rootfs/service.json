@@ -1,0 +1,18 @@
+{
+  "name": "mitre",
+  "unit": "mitre-attack-mcp-http.service",
+  "command": [
+    "@APP@/.venv/bin/mitre-mcp-server"
+  ],
+  "health": "http://127.0.0.1:8789/healthz",
+  "requirements": "deploy/rootfs/requirements.lock",
+  "install_project": true,
+  "environment": [
+    "MCP_ROOTFS_REVISION=@REVISION@",
+    "MITRE_MCP_DATA_DIR=@HOME@/.local/share/service-rootfs/state/mitre"
+  ],
+  "required_state": [
+    "@HOME@/.local/share/service-rootfs/state/mitre/v20.1"
+  ],
+  "web": "@APP@/web"
+}

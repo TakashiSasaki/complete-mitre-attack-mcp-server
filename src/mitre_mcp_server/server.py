@@ -1431,6 +1431,9 @@ READ_ONLY_LOCAL_ANNOTATIONS = ToolAnnotations(
 
 def _resolve_local_version(base_version: str = "0.1.6") -> str:
     """Append +local.<short-sha>[.dirty] SemVer build metadata from git."""
+    installed_revision = os.environ.get("MCP_ROOTFS_REVISION", "")
+    if 7 <= len(installed_revision) <= 40 and all(c in "0123456789abcdef" for c in installed_revision):
+        return f"{base_version}+local.{installed_revision}"
     import subprocess
 
     repo_dir = Path(__file__).resolve().parents[2]
