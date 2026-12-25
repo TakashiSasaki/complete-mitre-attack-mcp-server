@@ -14054,6 +14054,7 @@ def main() -> None:
         mcp.settings.host = host
         mcp.settings.port = port
         mcp.settings.stateless_http = True
+        mcp.settings.json_response = True
         if not tool_access_log.handlers:
             tool_access_log.addHandler(logging.StreamHandler())
         tool_access_log.setLevel(logging.INFO)
